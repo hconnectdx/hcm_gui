@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:hcm_gui/component/button/hc_button.dart';
+import 'package:hcm_gui/component/dialog/dialog.dart';
+
+class DialogView extends GetView {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            HCButton.textButton(
+              '1Msg 1Button',
+              () => HCDialog.textDialog(
+                  msg: "메시지를 입력하세요.", () => print('click!')),
+            ),
+            HCButton.outlineButton(
+              "1Msg 2Button",
+              () => HCDialog.textDialog2Button(
+                  () => print("1"), () => print("2"),
+                  text1: "취소", text2: "확인", msg: "메세지를 입력하세요"),
+            ),
+            HCButton.outlineButton(
+              '2Msg 2Button',
+              () => HCDialog.textDialog2Msg2Button(() => null, () => null,
+                  mainMsg: "예약을 취소할 경우 자동으로\n결제취소 처리됩니다.",
+                  subMsg: "정말로 취소하시겠습니까?"),
+            ),
+            HCButton.outlineButton(
+              '블루투스 측정 중\n다이얼 로그',
+              () => HCDialog.showMeasureLottieDialog(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
