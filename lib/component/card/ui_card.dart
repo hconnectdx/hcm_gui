@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:hcm_gui/utils/colors.dart';
 import 'package:hcm_gui/utils/enum_health_index.dart';
 
-class HCComponentCard {
+class HCCard {
   /// 혈당 위험도
   static Widget getDottedCard(
       BuildContext context, HealthIndex healthIndex, String value) {
@@ -190,7 +190,10 @@ class HCComponentCard {
   static Row buildHealthValueRow(HealthIndex healthIndex, String value) {
     String parsedValue = "";
     if (value.contains('.')) {
-      parsedValue = double.parse(value).toString();
+      //parsedValue = double.parse(value).toString();
+      parsedValue = value;
+    } else if (value.contains('/')) {
+      parsedValue = value;
     } else {
       parsedValue = int.parse(value).toString();
     }
@@ -208,10 +211,10 @@ class HCComponentCard {
               (parsedValue == "0" || parsedValue == "0.0") ? "--" : parsedValue,
               style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.bold),
             ),
-            SizedBox(width: 8.0),
+            SizedBox(width: 2.0),
             Text(
               healthIndex.unit,
-              style: TextStyle(fontSize: 14.0),
+              style: TextStyle(fontSize: 14.0, color: HCColors.grey73787e),
             ),
           ],
         ),

@@ -22,6 +22,7 @@ class HCColors {
   static const Color greyE3E3E3 = Color(0xFFE3E3E3);
   static const Color greyf7f7f7 = Color(0xFFf7f7f7);
   static const Color grey707070 = Color(0xFF707070);
+  static const Color grey73787e = Color(0xff73787e);
   static const Color greyadadad = Color(0xFFadadad);
   static const Color greye0e0e0 = Color(0xffe0e0e0);
   static const Color greycecfd2 = Color(0xffcecfd2);

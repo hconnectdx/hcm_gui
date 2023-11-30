@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hcm_gui/utils/translation.dart';
 import 'package:hcm_gui_example/hcm_gui/button_view.dart';
-import 'package:hcm_gui_example/hcm_gui/component_view.dart';
+import 'package:hcm_gui_example/hcm_gui/card_view.dart';
 import 'package:hcm_gui_example/hcm_gui/dialog_view.dart';
 
 void main() {
