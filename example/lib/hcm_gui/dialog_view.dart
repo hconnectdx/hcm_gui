@@ -21,7 +21,7 @@ class DialogView extends GetView {
               "1Msg 2Button",
               () => HCDialog.textDialog2Button(
                   () => print("1"), () => print("2"),
-                  text1: "취소", text2: "확인", msg: "메세지를 입력하세요"),
+                  msg: "메세지를 입력하세요"),
             ),
             HCButton.outlineButton(
               '2Msg 2Button',

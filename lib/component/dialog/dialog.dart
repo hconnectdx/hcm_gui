@@ -33,8 +33,8 @@ class HCDialog {
   static void textDialog2Button(
     Function() onClick1,
     Function() onClick2, {
-    required String text1,
-    required String text2,
+    String text1 = "취소",
+    String text2 = "확인",
     required String msg,
   }) {
     Get.dialog(
