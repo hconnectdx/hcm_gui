@@ -6,6 +6,7 @@ import 'package:hcm_gui/utils/translation.dart';
 import 'package:hcm_gui_example/hcm_gui/button_view.dart';
 import 'package:hcm_gui_example/hcm_gui/card_view.dart';
 import 'package:hcm_gui_example/hcm_gui/dialog_view.dart';
+import 'package:hcm_gui_example/hcm_gui/setting_view.dart';
 
 void main() {
   Locale deviceLocale = ui.window.locale;
@@ -43,6 +44,11 @@ class MyApp extends StatelessWidget {
                   Get.to(DialogView());
                 },
                 child: Text('다이어로그 테스트')),
+            OutlinedButton(
+                onPressed: () {
+                  Get.to(SettingView());
+                },
+                child: Text('setting 테스트')),
           ],
         ),
       ),

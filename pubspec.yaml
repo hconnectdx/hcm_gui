@@ -18,6 +18,9 @@ dependencies:
   # state manager
   get: ^4.6.5
 
+  # img
+  flutter_svg: ^1.0.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

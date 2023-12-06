@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <g fill="none" fill-rule="evenodd">
+        <g>
+            <g>
+                <g>
+                    <path d="M0 0H23.124V24H0z" transform="translate(-16 -331) translate(16 331)"/>
+                    <g stroke="#363B41" stroke-width="1.5">
+                        <g>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M0 15.126c.39-3.781 2.903-5.581 5.145-5.581h4.95c.81 0 1.483.188 2.045.474" transform="translate(-16 -331) translate(16 331) translate(3.372 3.8)"/>
+                            <path fill-rule="nonzero" d="M7.358 7.2c-1.917 0-3.47-1.611-3.47-3.6S5.442 0 7.359 0c1.916 0 3.468 1.611 3.468 3.6S9.274 7.2 7.358 7.2z" transform="translate(-16 -331) translate(16 331) translate(3.372 3.8)"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.579 13.145L11.891 15.845 16.516 10.445" transform="translate(-16 -331) translate(16 331) translate(3.372 3.8)"/>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
