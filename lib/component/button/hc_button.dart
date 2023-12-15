@@ -56,7 +56,7 @@ class HCButton {
             overlayColor: MaterialStateProperty.resolveWith<Color?>(
               (states) {
                 if (states.contains(MaterialState.pressed)) {
-                  return Colors.white.withOpacity(0.1); // 눌렸을 때의 오버레이 색상
+                  return Colors.black.withOpacity(0.1); // 눌렸을 때의 오버레이 색상
                 }
                 return null; // 기본 상태일 때 색상
               },
