@@ -46,7 +46,10 @@ class MyApp extends StatelessWidget {
                 child: Text('다이어로그 테스트')),
             OutlinedButton(
                 onPressed: () {
-                  Get.to(SettingView());
+                  Get.to(SettingsItem(title: '설정1', type: TrailingType.text, onTapCallback: (){
+
+                  }
+                  ));
                 },
                 child: Text('setting 테스트')),
           ],
