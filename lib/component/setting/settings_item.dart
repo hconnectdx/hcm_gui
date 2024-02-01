@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'package:get/get.dart';
+
 enum TrailingType { text, toggle, none }
 
 class SettingsItem extends StatefulWidget {
@@ -9,24 +11,26 @@ class SettingsItem extends StatefulWidget {
   final TrailingType type;
   final String tailText;
   final bool isNew;
+  RxBool isToggle; // RxBool 타입으로 선언
   final Color color;
   final Function() onTapCallback;
+
   SettingsItem({
     this.iconPath,
     this.tailText = "",
     this.isNew = false,
+    RxBool? isToggle, // 생성자에서 RxBool 타입을 받음
     this.color = const Color(0xff5653ff),
     required this.title,
     required this.type,
     required this.onTapCallback,
-  });
+  }) : isToggle = isToggle ?? false.obs; // 생성자 본문에서 조건부 초기화;
 
   @override
-  State<SettingsItem> createState() => _SettingsItemState();
+  _SettingsItemState createState() => _SettingsItemState();
 }
 
 class _SettingsItemState extends State<SettingsItem> {
-  bool isToggle = false;
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -37,18 +41,16 @@ class _SettingsItemState extends State<SettingsItem> {
           Container(width: 4),
           widget.isNew
               ? SvgPicture.asset(
-                  'assets/img/icon_small_new.svg',
-                  package: 'hcm_gui',
-                )
+            'assets/img/icon_small_new.svg',
+            package: 'hcm_gui',
+          )
               : SizedBox.shrink(),
         ],
       ),
       trailing: _getTrailing(widget.type, text: widget.tailText),
       onTap: () {
         if (widget.type == TrailingType.toggle) {
-          setState(() {
-            isToggle = !isToggle;
-          });
+          widget.isToggle.value = !widget.isToggle.value; // RxBool 상태 업데이트
         }
         widget.onTapCallback();
       },
@@ -63,19 +65,17 @@ class _SettingsItemState extends State<SettingsItem> {
           style: const TextStyle(fontSize: 15.0),
         );
       case TrailingType.toggle:
-        return Switch(
-            value: isToggle,
+        return Obx(() => Switch(
+            value: widget.isToggle.value,
             activeTrackColor: widget.color,
             inactiveTrackColor: Color(0xffe6e8f2),
             thumbColor: MaterialStateProperty.all(Colors.white),
             onChanged: (bool newValue) {
-              setState(() {
-                isToggle = newValue;
-              });
-            });
+              widget.isToggle.value = newValue;
+            }));
       case TrailingType.none:
       default:
-        return null;
+        return SizedBox.shrink();
     }
   }
 
