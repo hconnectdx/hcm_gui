@@ -27,8 +27,19 @@ class HCColors {
   static const Color greye0e0e0 = Color(0xffe0e0e0);
   static const Color greycecfd2 = Color(0xffcecfd2);
   static const Color greye6e8f2 = Color(0xffe6e8f2);
+  static const Color grey9BA1AB = Color(0xff9BA1AB);
+  static const Color grey77797E = Color(0xff77797E);
+
+
   static const Color greyc8c9cc = Color(0xffc8c9cc);
   static const Color blue0054a6 = Color(0xff0054a6);
+  static const Color purple474BF9= Color(0xff474BF9);
+  static const Color purple484CF9= Color(0xff484CF9);
+
+  static const Color redD55252= Color(0xffD55252);
+
+
+
 
   static Color getIndicatorColor(int index) {
     switch (index) {

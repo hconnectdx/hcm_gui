@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:hcm_gui/utils/colors.dart';
 
 class HCButton {
@@ -72,4 +73,45 @@ class HCButton {
           )),
     );
   }
+
+  static RxInt selectedButtonIndex = 0.obs;
+  static OutlinedButton dateRangeOutlinedButton({
+    required String title,
+    required VoidCallback onPressed,
+    required bool isSelected,
+  }) {
+    // 버튼 스타일을 조건에 따라 변경
+    Color borderColor = isSelected ? HCColors.purple474BF9 : HCColors.grey9BA1AB;
+    Color textColor = isSelected ? HCColors.purple474BF9 : HCColors.grey9BA1AB;
+
+    return OutlinedButton(
+      child: Text(title), // 버튼 텍스트
+      style: ButtonStyle(
+        // 전경색 설정 (텍스트 색상)
+        foregroundColor: MaterialStateProperty.all<Color>(textColor),
+        // 배경색 설정
+        backgroundColor: MaterialStateProperty.all<Color>(Colors.transparent),
+        // 테두리 설정
+        side: MaterialStateProperty.all<BorderSide>(
+          BorderSide(color: borderColor, width: 1),
+        ),
+        // 모서리 둥글기 설정
+        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+        ),
+        // 텍스트 스타일 설정
+        textStyle: MaterialStateProperty.all<TextStyle>(
+          TextStyle(fontSize: 14),
+        ),
+        // 내부 패딩 설정
+        padding: MaterialStateProperty.all<EdgeInsets>(
+          EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+        ),
+      ),
+      onPressed: onPressed, // 인자로 받은 클릭 이벤트 콜백 함수
+    );
+  }
+
 }

@@ -29,6 +29,13 @@ class DialogView extends GetView {
                   mainMsg: "예약을 취소할 경우 자동으로\n결제취소 처리됩니다.",
                   subMsg: "정말로 취소하시겠습니까?"),
             ),
+            HCButton.outlineButton('날짜 조회 팝업', () => HCDialog.dateSearchDialog2Msg2Button(context,(){
+              Get.back();
+            }, (String startDate, String endDate) {
+              print(startDate);
+              print(endDate);
+            } , mainMsg: '조회기간', subMsg: '최근 3년 내 최대 90일간 내역만 조회 가능합니다.')
+            ),
             HCButton.outlineButton(
               '블루투스 측정 중\n다이얼 로그',
               () => HCDialog.showMeasureLottieDialog(),
