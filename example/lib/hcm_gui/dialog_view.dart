@@ -31,9 +31,9 @@ class DialogView extends GetView {
             ),
             HCButton.outlineButton('날짜 조회 팝업', () => HCDialog.dateSearchDialog2Msg2Button(context,(){
               Get.back();
-            }, (String startDate, String endDate) {
-              print(startDate);
-              print(endDate);
+            }, (DateTime startDate, DateTime endDate) {
+              print(startDate.toString());
+              print(endDate.toString());
             } , mainMsg: '조회기간', subMsg: '최근 3년 내 최대 90일간 내역만 조회 가능합니다.')
             ),
             HCButton.outlineButton(

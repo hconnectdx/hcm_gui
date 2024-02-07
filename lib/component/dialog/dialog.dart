@@ -115,7 +115,7 @@ class HCDialog {
       ),
     );
   }
-  static void dateSearchDialog2Msg2Button(BuildContext context,Function() onClick1, Function(String startDate,String endDate) onClick2,
+  static void dateSearchDialog2Msg2Button(BuildContext context,Function() onClick1, Function(DateTime startDate,DateTime endDate) onClick2,
       {String btnText1 = "취소",
         String btnText2 = "확인",
         required String mainMsg,
@@ -473,7 +473,7 @@ class HCDialog {
   }
 
 
-  static Widget _build2SearchDateButton(Function() onClick1, Function(String startDate,String endDate) onClick2,
+  static Widget _build2SearchDateButton(Function() onClick1, Function(DateTime startDate,DateTime endDate) onClick2,
       {String text1 = "취소", String text2 = "확인"}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -500,7 +500,7 @@ class HCDialog {
           child: TextButton(
               onPressed: () {
                 var formatter = DateFormat('yyyyMMdd');
-                onClick2(formatter.format(startDate.value).toString(),formatter.format(endDate.value).toString());
+                onClick2(startDate.value,endDate.value);
               },
               child: Text(
                 text2,
