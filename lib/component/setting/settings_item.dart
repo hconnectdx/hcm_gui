@@ -72,6 +72,7 @@ class _SettingsItemState extends State<SettingsItem> {
             thumbColor: MaterialStateProperty.all(Colors.white),
             onChanged: (bool newValue) {
               widget.isToggle.value = newValue;
+              widget.onTapCallback();
             }));
       case TrailingType.none:
       default:
