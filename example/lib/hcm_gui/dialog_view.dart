@@ -38,7 +38,7 @@ class DialogView extends GetView {
             ),
             HCButton.outlineButton(
               '블루투스 측정 중\n다이얼 로그',
-              () => HCDialog.showMeasureLottieDialog(),
+                  () => HCDialog.showMeasureLottieDialog(),
             ),
           ],
         ),

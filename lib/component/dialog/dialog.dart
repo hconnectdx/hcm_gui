@@ -554,4 +554,22 @@ class HCDialog {
   }
 
   /// Body Type End
+
+  static void showLoading({Function()? callback}) {
+    Get.dialog(
+      Center(
+        child: CircularProgressIndicator(),
+      ),
+      barrierDismissible: false, // 다이얼로그 바깥을 터치해도 닫히지 않도록 설정
+      barrierColor: Colors.black.withOpacity(0.5), // 모달 배경을 투명하게 설정
+    );
+    callback?.call();
+  }
+
+  static void closeLoading({Function()? callback}) {
+    if (Get.isDialogOpen == true) {
+      Get.back(); // 다이얼로그가 열려있다면 닫기
+      callback?.call();
+    }
+  }
 }

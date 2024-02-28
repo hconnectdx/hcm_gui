@@ -2,6 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hcm_gui/component/button/hc_button.dart';
+import 'package:hcm_gui/component/dialog/dialog.dart';
 import 'package:hcm_gui/utils/translation.dart';
 import 'package:hcm_gui_example/hcm_gui/button_view.dart';
 import 'package:hcm_gui_example/hcm_gui/card_view.dart';
@@ -49,6 +51,8 @@ class MyApp extends StatelessWidget {
                   Get.to(SettingView());
                 },
                 child: Text('setting 테스트')),
+            HCButton.outlineButton("로딩 다이얼로그", () => HCDialog.showLoading()),
+            HCButton.outlineButton("다이얼로그 닫기", () => HCDialog.closeLoading()),
           ],
         ),
       ),
