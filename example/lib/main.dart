@@ -51,8 +51,20 @@ class MyApp extends StatelessWidget {
                   Get.to(SettingView());
                 },
                 child: Text('setting 테스트')),
-            HCButton.outlineButton("로딩 다이얼로그", () => HCDialog.showLoading()),
+            HCButton.outlineButton(
+                "로딩 다이얼로그", () => HCDialog.showLoading(isBarrier: false)),
             HCButton.outlineButton("다이얼로그 닫기", () => HCDialog.closeLoading()),
+            HCButton.outlineButton(
+              "다이얼로그 열고닫기",
+              () {
+                HCDialog.closeLoading();
+                HCDialog.showLoading(isBarrier: false);
+              },
+            ),
+            HCButton.outlineButton(
+                "asdsad",
+                () => HCDialog.textDialog2Button(() => null, () => null,
+                    msg: "asdasd", text1: '123123', text2: '321312'))
           ],
         ),
       ),

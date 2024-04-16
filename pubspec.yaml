@@ -1,6 +1,6 @@
 name: hcm_gui
 description: A new Flutter project.
-version: 0.0.1
+version: 0.1.3
 homepage:
 
 environment:
@@ -76,11 +76,11 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-     - family: SpoqaHanSans
-       fonts:
-         - asset: assets/fonts/SpoqaHanSansNeo-Regular.ttf
-         - asset: assets/fonts/SpoqaHanSansNeo-Bold.ttf
-           weight: 700
+    - family: SpoqaHanSans
+      fonts:
+        - asset: assets/fonts/SpoqaHanSansNeo-Regular.ttf
+        - asset: assets/fonts/SpoqaHanSansNeo-Bold.ttf
+          weight: 700
 
   # For details regarding fonts in packages, see
   # https://flutter.dev/custom-fonts/#from-packages
