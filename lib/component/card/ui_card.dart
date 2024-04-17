@@ -42,22 +42,22 @@ class HCCard {
               ],
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.0),
-              color: Color(0x76000000),
-            ),
-            // 위젯의 배경 색상을 투명하게 설정합니다.
-            child: const Center(
-              child: Text(
-                '개발 중',
-                style: TextStyle(
-                  fontSize: 35,
-                  color: Colors.white, // 텍스트 색상 설정 (예: 파란색)
-                ),
-              ),
-            ),
-          ),
+          // Container(
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(16.0),
+          //     color: Color(0x76000000),
+          //   ),
+          //   // 위젯의 배경 색상을 투명하게 설정합니다.
+          //   child: const Center(
+          //     child: Text(
+          //       '개발 중',
+          //       style: TextStyle(
+          //         fontSize: 35,
+          //         color: Colors.white, // 텍스트 색상 설정 (예: 파란색)
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

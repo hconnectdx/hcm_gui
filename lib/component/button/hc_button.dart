@@ -7,7 +7,8 @@ class HCButton {
     String text,
     Function() onPressed, {
     Color color = HCColors.blue0054a6,
-    Color fontColor = HCColors.blue0054a6,
+    Color fontColor = HCColors.white,
+    bool isEnable = true,
     double width = 158.0,
     double height = 56.0,
     double radius = 16.0,
@@ -19,15 +20,20 @@ class HCButton {
       height: height,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-            side: BorderSide(color: color, width: borderWidth),
+            enableFeedback: isEnable,
+            surfaceTintColor: isEnable ? color : HCColors.white,
+            backgroundColor: isEnable ? color : HCColors.greye0e0e0,
+            side: BorderSide(
+                color: isEnable ? color : HCColors.greye0e0e0,
+                width: borderWidth),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(radius))),
-        onPressed: onPressed,
+        onPressed: isEnable ? onPressed : null,
         child: Text(
           text,
           style: TextStyle(
               fontSize: fontSize,
-              color: fontColor,
+              color: isEnable ? fontColor : HCColors.grey73787e,
               fontWeight: FontWeight.bold),
         ),
       ),
@@ -39,6 +45,7 @@ class HCButton {
     Function() onPressed, {
     Color color = HCColors.blue0054a6,
     Color fontColor = Colors.white,
+    bool isEnable = true,
     double width = 158,
     double height = 56,
     double radius = 16.0,
@@ -49,8 +56,9 @@ class HCButton {
       height: height,
       child: TextButton(
           style: TextButton.styleFrom(
-            surfaceTintColor: color,
-            backgroundColor: color,
+            enableFeedback: isEnable,
+            surfaceTintColor: isEnable ? color : HCColors.colorGreye6e8f2,
+            backgroundColor: isEnable ? color : HCColors.greye0e0e0,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(radius)),
           ).copyWith(
@@ -63,25 +71,27 @@ class HCButton {
               },
             ),
           ),
-          onPressed: onPressed,
+          onPressed: isEnable ? onPressed : null,
           child: Text(
             text,
             style: TextStyle(
                 fontSize: fontSize,
-                color: fontColor,
+                color: isEnable ? fontColor : HCColors.grey73787e,
                 fontWeight: FontWeight.bold),
           )),
     );
   }
 
   static RxInt selectedButtonIndex = 0.obs;
+
   static OutlinedButton dateRangeOutlinedButton({
     required String title,
     required VoidCallback onPressed,
     required bool isSelected,
   }) {
     // 버튼 스타일을 조건에 따라 변경
-    Color borderColor = isSelected ? HCColors.purple474BF9 : HCColors.grey9BA1AB;
+    Color borderColor =
+        isSelected ? HCColors.purple474BF9 : HCColors.grey9BA1AB;
     Color textColor = isSelected ? HCColors.purple474BF9 : HCColors.grey9BA1AB;
 
     return OutlinedButton(
@@ -113,5 +123,4 @@ class HCButton {
       onPressed: onPressed, // 인자로 받은 클릭 이벤트 콜백 함수
     );
   }
-
 }
