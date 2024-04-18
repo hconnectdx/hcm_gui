@@ -13,9 +13,10 @@ class ButtonView extends GetView {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(height: 15),
-            HCButton.outlineButton(isEnable: true, "예약취소", () => print('예약취소')),
+            HCButton.outlineButton(
+                isEnable: false, "예약취소", () => print('예약취소')),
             SizedBox(height: 15),
-            HCButton.textButton(isEnable: false, "설문하기", () => print('설문하기')),
+            HCButton.textButton(isEnable: true, "설문하기", () => print('설문하기')),
           ],
         ),
       ),

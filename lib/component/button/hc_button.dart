@@ -7,7 +7,6 @@ class HCButton {
     String text,
     Function() onPressed, {
     Color color = HCColors.blue0054a6,
-    Color fontColor = HCColors.white,
     bool isEnable = true,
     double width = 158.0,
     double height = 56.0,
@@ -20,20 +19,31 @@ class HCButton {
       height: height,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-            enableFeedback: isEnable,
-            surfaceTintColor: isEnable ? color : HCColors.white,
-            backgroundColor: isEnable ? color : HCColors.greye0e0e0,
-            side: BorderSide(
-                color: isEnable ? color : HCColors.greye0e0e0,
-                width: borderWidth),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(radius))),
+                enableFeedback: isEnable,
+                surfaceTintColor: isEnable ? color : HCColors.colorGreye6e8f2,
+                backgroundColor:
+                    isEnable ? Colors.transparent : HCColors.greye0e0e0,
+                side: BorderSide(
+                    color: isEnable ? color : HCColors.greye0e0e0,
+                    width: borderWidth),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(radius)))
+            .copyWith(
+          overlayColor: MaterialStateProperty.resolveWith<Color?>(
+            (states) {
+              if (states.contains(MaterialState.pressed)) {
+                return Colors.black.withOpacity(0.1); // 눌렸을 때의 오버레이 색상
+              }
+              return null; // 기본 상태일 때 색상
+            },
+          ),
+        ),
         onPressed: isEnable ? onPressed : null,
         child: Text(
           text,
           style: TextStyle(
               fontSize: fontSize,
-              color: isEnable ? fontColor : HCColors.grey73787e,
+              color: isEnable ? color : HCColors.grey73787e,
               fontWeight: FontWeight.bold),
         ),
       ),
@@ -65,7 +75,7 @@ class HCButton {
             overlayColor: MaterialStateProperty.resolveWith<Color?>(
               (states) {
                 if (states.contains(MaterialState.pressed)) {
-                  return Colors.black.withOpacity(0.1); // 눌렸을 때의 오버레이 색상
+                  return Colors.black.withOpacity(0.2); // 눌렸을 때의 오버레이 색상
                 }
                 return null; // 기본 상태일 때 색상
               },
