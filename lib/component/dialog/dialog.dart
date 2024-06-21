@@ -8,28 +8,46 @@ class HCDialog {
   static void textDialog(
     Function() onClick, {
     required String msg,
+    String buttonText = '확인',
+    double msgFontSize = 15.0,
+    Color msgColor = HCColors.black25282b,
+    Color msgBackgroundColor = HCColors.backgroundColor,
+    double buttonTextSize = 15.0,
+    Color buttonTextColor = HCColors.purple484CF9,
+    Color buttonBackgroundColor = HCColors.backgroundColor,
+    bool isBoldButtonText = true,
+    bool isBarrier = true, // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
+    bool canPopup = true,  // 안드로이드 백키 시 닫힐지 여부
+    Function(bool didPop)? onBackPress
   }) {
     Get.dialog(
-      AlertDialog(
-        contentPadding: EdgeInsets.zero,
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(10.0))),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 30),
-              _buildSingleMsgBody(msg),
-              const SizedBox(height: 39),
-              const Divider(height: 1, color: HCColors.greyE3E3E3),
-              _buildConfirmButton("확인", onClick)
-            ],
+      PopScope(
+        canPop: canPopup,
+        onPopInvoked: (bool didPop) {
+         if (onBackPress != null)  {
+           onBackPress(didPop);
+         }
+        },
+        child: AlertDialog(
+            contentPadding: EdgeInsets.zero,
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10.0))),
+            backgroundColor: msgBackgroundColor,
+            content: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 30),
+                  _buildSingleMsgBody(msg, msgColor: msgColor, msgFontSize: msgFontSize),
+                  const SizedBox(height: 39),
+                  const Divider(height: 1, color: HCColors.greyE3E3E3),
+                  _buildConfirmButton(buttonText, onClick, textColor: buttonTextColor, textFontSize:buttonTextSize, backgroundColor: buttonBackgroundColor )
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
-    );
+        barrierDismissible: isBarrier, // 다이얼로그 바깥을 터치해도 닫히지 않도록 설정
+      );
   }
 
   static void textDialog2Button(
@@ -38,34 +56,73 @@ class HCDialog {
     String text1 = "취소",
     String text2 = "확인",
     required String msg,
+    double msgFontSize = 15.0,
+    Color msgColor = HCColors.black25282b,
+    Color msgBackgroundColor = HCColors.backgroundColor,
+    double buttonTextSize = 15.0,
+    Color buttonTextColor1 = HCColors.colorBlue0054a6,
+    Color buttonBackgroundColor1 = HCColors.backgroundColor,
+    Color buttonTextColor2 = HCColors.colorBlue0054a6,
+    Color buttonBackgroundColor2 = HCColors.backgroundColor,
+    bool isBarrier = true,   // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
+    bool canPopup = true,    // 안드로이드 백키 시 닫힐지 여부
+    Function(bool didPop)? onBackPress
   }) {
     Get.dialog(
-      AlertDialog(
+      PopScope(
+        canPop: canPopup,
+        onPopInvoked: (bool didPop) {
+          if (onBackPress != null)  {
+            onBackPress(didPop);
+          }
+        },
+      child: AlertDialog(
         contentPadding: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(10.0))),
+        backgroundColor: msgBackgroundColor,
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 30),
-              _buildSingleMsgBody(msg),
+              _buildSingleMsgBody(msg, msgColor: msgColor, msgFontSize: msgFontSize),
               const SizedBox(height: 39),
               const Divider(height: 1, color: HCColors.greye6e8f2),
-              _build2Button(onClick1, onClick2, text1: text1, text2: text2)
-            ],
+              _build2Button(
+                  onClick1,
+                  onClick2,
+                  text1: text1,
+                  text2: text2,
+                  text1Size: buttonTextSize,
+                  text1Color: buttonTextColor1,
+                  text1BackgroundColor: buttonBackgroundColor1,
+                  text2Size: buttonTextSize,
+                  text2Color: buttonTextColor2,
+                  text2BackgroundColor: buttonBackgroundColor2)
+             ],
+            ),
           ),
         ),
       ),
+      barrierDismissible: isBarrier,
     );
   }
 
-  static void textDialog2Msg2Button(Function() onClick1, Function() onClick2,
-      {String btnText1 = "취소",
+  static void textDialog2Msg2Button(
+      Function() onClick1,
+      Function() onClick2, {
+      String btnText1 = "취소",
       String btnText2 = "확인",
       required String mainMsg,
-      required String subMsg}) {
+      required String subMsg,
+      double mainMsgFontSize = 15.0,
+      Color mainMsgColor = HCColors.black25282b,
+      double subMsgFontSize = 15.0,
+      Color subMsgColor = HCColors.black25282b,
+      Color msgBackgroundColor = HCColors.backgroundColor,
+    }) {
     Get.dialog(
       AlertDialog(
         contentPadding: EdgeInsets.zero,
@@ -218,15 +275,29 @@ class HCDialog {
   }
 
   /// Button Type
-  static Widget _buildConfirmButton(String text, Function() onClick) {
-    return TextButton(
-      onPressed: () {
-        onClick();
-      },
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 15.0, color: HCColors.colorBlue0054a6),
-      ),
+  static Widget _buildConfirmButton(
+      String text,
+      Function() onClick,
+      {
+        Color textColor = HCColors.colorBlue0054a6,
+        double textFontSize = 15.0,
+        Color backgroundColor = HCColors.backgroundColor,
+        bool isTextBold = true
+      }) {
+      return Container(
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.zero, bottom: Radius.circular(10.0))
+        ),
+        child:TextButton(
+          onPressed: () {
+            onClick();
+          },
+          child: Text(
+            text,
+            style: TextStyle(fontSize: textFontSize, color:textColor, fontWeight: isTextBold ? FontWeight.bold : FontWeight.normal),
+          )
+        )
     );
   }
 
@@ -439,43 +510,70 @@ class HCDialog {
     });
   }
 
-  static Widget _build2Button(Function() onClick1, Function() onClick2,
-      {String text1 = "취소", String text2 = "확인"}) {
+  static Widget _build2Button(
+      Function() onClick1,
+      Function() onClick2,
+      {
+        String text1 = "취소",
+        String text2 = "확인",
+        Color text1Color = HCColors.purple484CF9,
+        Color text1BackgroundColor = HCColors.backgroundColor,
+        double text1Size = 15.0,
+        bool isText1Bold = true,
+        Color text2Color = HCColors.purple484CF9,
+        Color text2BackgroundColor = HCColors.backgroundColor,
+        double text2Size = 15.0,
+        bool isText2Bold = true,
+      }) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Expanded(
-          child: TextButton(
-              onPressed: () {
-                onClick1();
-              },
-              child: Text(
-                text1,
-                style: const TextStyle(
-                    color: HCColors.purple484CF9,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold),
-              )),
-        ),
-        Container(
-          color: HCColors.grey9BA1AB,
-          height: 47,
-          width: 1,
-        ),
-        Expanded(
-          child: TextButton(
-              onPressed: () {
-                onClick2();
-              },
-              child: Text(
-                text2,
-                style: const TextStyle(
-                    color: HCColors.purple484CF9,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold),
-              )),
-        ),
-      ],
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Expanded(
+              child:Container(
+                decoration: BoxDecoration(
+                    color: text1BackgroundColor,
+                    borderRadius: const BorderRadius.only(topLeft: Radius.zero, topRight: Radius.zero, bottomLeft:Radius.circular(10.0), bottomRight: Radius.zero)
+                ),
+                child:TextButton(
+                  onPressed: () {
+                    onClick1();
+                  },
+                  child: Text(
+                    text1,
+                    style: TextStyle(
+                        color: text1Color,
+                        fontSize: text1Size,
+                        fontWeight: isText1Bold ? FontWeight.bold : FontWeight.normal),
+                  )
+              ),
+            )
+          ),
+          Container(
+            color: HCColors.grey9BA1AB,
+            height: 47,
+            width: 1,
+          ),
+          Expanded(
+            child: Container(
+                decoration: BoxDecoration(
+                  color: text2BackgroundColor,
+                  borderRadius: const BorderRadius.only(topLeft: Radius.zero, topRight: Radius.zero, bottomLeft:Radius.zero, bottomRight: Radius.circular(10.0))
+                ),
+                child:TextButton(
+                  onPressed: () {
+                    onClick2();
+                  },
+                  child: Text(
+                    text2,
+                    style: TextStyle(
+                        color: text2Color,
+                        fontSize: text2Size,
+                        fontWeight: isText2Bold ? FontWeight.bold : FontWeight.normal),
+                  )
+              )
+            ),
+          ),
+        ],
     );
 
     // return TextButton(
@@ -555,24 +653,30 @@ class HCDialog {
   /// ButtonType End
 
   /// Body Type
-  static Widget _buildSingleMsgBody(String msg) {
+  static Widget _buildSingleMsgBody(
+      String msg,
+      {
+        Color msgColor = HCColors.black25282b,
+        double msgFontSize = 15.0,
+        bool isBold = true
+      }) {
     return Column(
-      children: [
-        SizedBox(
-          height: 10,
-        ),
-        Text(
-          msg,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-              fontSize: 15,
-              height: 1.3,
-              letterSpacing: -0.45,
-              color: HCColors.black25282b,
-              fontWeight: FontWeight.bold),
-        ),
-      ],
-    );
+        children: [
+          const SizedBox(
+            height: 10,
+          ),
+          Text(
+            msg,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontSize: msgFontSize,
+                height: 1.3,
+                letterSpacing: -0.45,
+                color: msgColor,
+                fontWeight: isBold ? FontWeight.bold : FontWeight.normal),
+          ),
+        ],
+      );
   }
 
   static Widget _buildSubMsgBody(String msg) {
