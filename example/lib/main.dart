@@ -64,7 +64,7 @@ class MyApp extends StatelessWidget {
             HCButton.outlineButton(
                 "asdsad",
                 () => HCDialog.textDialog2Button(() => null, () => null,
-                    msg: "asdasd", text1: '123123', text2: '321312'))
+                    msg: "asdasd", buttonText1: '123123', buttonText2: '321312'))
           ],
         ),
       ),

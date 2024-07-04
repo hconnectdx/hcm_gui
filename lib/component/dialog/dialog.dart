@@ -11,12 +11,12 @@ class HCDialog {
     String buttonText = '확인',
     double msgFontSize = 15.0,
     Color msgColor = HCColors.black25282b,
-    Color msgBackgroundColor = HCColors.backgroundColor,
+    Color msgBackgroundColor = HCColors.white,
     double buttonTextSize = 15.0,
     Color buttonTextColor = HCColors.purple484CF9,
-    Color buttonBackgroundColor = HCColors.backgroundColor,
+    Color buttonBackgroundColor = HCColors.white,
     bool isBoldButtonText = true,
-    bool isBarrier = true, // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
+    bool barrierDismissible = true, // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
     bool canPopup = true,  // 안드로이드 백키 시 닫힐지 여부
     Function(bool didPop)? onBackPress
   }) {
@@ -46,25 +46,26 @@ class HCDialog {
               ),
             ),
           ),
-        barrierDismissible: isBarrier, // 다이얼로그 바깥을 터치해도 닫히지 않도록 설정
+        barrierDismissible: barrierDismissible, // 다이얼로그 바깥을 터치해도 닫히지 않도록 설정
       );
   }
 
   static void textDialog2Button(
     Function() onClick1,
     Function() onClick2, {
-    String text1 = "취소",
-    String text2 = "확인",
+    String buttonText1 = "취소",
+    String buttonText2 = "확인",
     required String msg,
     double msgFontSize = 15.0,
     Color msgColor = HCColors.black25282b,
-    Color msgBackgroundColor = HCColors.backgroundColor,
-    double buttonTextSize = 15.0,
-    Color buttonTextColor1 = HCColors.colorBlue0054a6,
-    Color buttonBackgroundColor1 = HCColors.backgroundColor,
-    Color buttonTextColor2 = HCColors.colorBlue0054a6,
-    Color buttonBackgroundColor2 = HCColors.backgroundColor,
-    bool isBarrier = true,   // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
+    Color msgBackgroundColor = HCColors.white,
+    double buttonText1Size = 15.0,
+    double buttonText2Size = 15.0,
+    Color buttonText1Color = HCColors.purple484CF9,
+    Color buttonText1BackgroundColor = HCColors.white,
+    Color buttonText2Color = HCColors.purple484CF9,
+    Color buttonText2BackgroundColor = HCColors.white,
+    bool barrierDismissible = true,   // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
     bool canPopup = true,    // 안드로이드 백키 시 닫힐지 여부
     Function(bool didPop)? onBackPress
   }) {
@@ -93,41 +94,50 @@ class HCDialog {
               _build2Button(
                   onClick1,
                   onClick2,
-                  text1: text1,
-                  text2: text2,
-                  text1Size: buttonTextSize,
-                  text1Color: buttonTextColor1,
-                  text1BackgroundColor: buttonBackgroundColor1,
-                  text2Size: buttonTextSize,
-                  text2Color: buttonTextColor2,
-                  text2BackgroundColor: buttonBackgroundColor2)
+                  text1: buttonText1,
+                  text2: buttonText2,
+                  text1Size: buttonText1Size,
+                  text1Color: buttonText1Color,
+                  text1BackgroundColor: buttonText1BackgroundColor,
+                  text2Size: buttonText2Size,
+                  text2Color: buttonText2Color,
+                  text2BackgroundColor: buttonText2BackgroundColor)
              ],
             ),
           ),
         ),
       ),
-      barrierDismissible: isBarrier,
+      barrierDismissible: barrierDismissible,
     );
   }
 
   static void textDialog2Msg2Button(
       Function() onClick1,
       Function() onClick2, {
-      String btnText1 = "취소",
-      String btnText2 = "확인",
+      String buttonText1 = "취소",
+      String buttonText2 = "확인",
       required String mainMsg,
       required String subMsg,
       double mainMsgFontSize = 15.0,
       Color mainMsgColor = HCColors.black25282b,
       double subMsgFontSize = 15.0,
       Color subMsgColor = HCColors.black25282b,
-      Color msgBackgroundColor = HCColors.backgroundColor,
+      Color msgBackgroundColor = HCColors.white,
+      double buttonText1Size = 15.0,
+      double buttonText2Size = 15.0,
+      Color buttonText1Color = HCColors.purple484CF9,
+      Color buttonText1BackgroundColor = HCColors.white,
+      Color buttonText2Color = HCColors.purple484CF9,
+      Color buttonText2BackgroundColor = HCColors.white,
+      bool barrierDismissible = true,   // 다이얼로그 바깥을 터치했을 때 닫힐지 여부
+      bool canPopup = true,    // 안드로이드 백키 시 닫힐지 여부
     }) {
     Get.dialog(
       AlertDialog(
         contentPadding: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(10.0))),
+        backgroundColor: msgBackgroundColor,
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -138,12 +148,23 @@ class HCDialog {
               _buildSubMsgBody(subMsg),
               const SizedBox(height: 30),
               const Divider(height: 1, color: HCColors.greye6e8f2),
-              _build2Button(onClick1, onClick2,
-                  text1: btnText1, text2: btnText2)
+              _build2Button(
+                  onClick1,
+                  onClick2,
+                  text1: buttonText1,
+                  text2: buttonText2,
+                  text1Size: buttonText1Size,
+                  text1Color: buttonText1Color,
+                  text1BackgroundColor: buttonText1BackgroundColor,
+                  text2Size: buttonText2Size,
+                  text2Color: buttonText2Color,
+                  text2BackgroundColor: buttonText2BackgroundColor
+              )
             ],
           ),
         ),
       ),
+      barrierDismissible:barrierDismissible
     );
   }
 

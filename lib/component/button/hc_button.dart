@@ -72,7 +72,7 @@ class HCButton {
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(radius)),
           ).copyWith(
-            overlayColor: MaterialStateProperty.resolveWith<Color?>(
+            overlayColor: WidgetStateProperty.resolveWith<Color?>(
               (states) {
                 if (states.contains(MaterialState.pressed)) {
                   return Colors.black.withOpacity(0.2); // 눌렸을 때의 오버레이 색상
