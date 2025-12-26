@@ -25,10 +25,8 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-    if (project.android.hasProperty("namespace")) {
-        namespace 'kr.co.hconnect.hcm_gui'
-    }
-
+    namespace 'kr.co.hconnect.hcm_gui'
+    
     compileSdkVersion 33
 
     compileOptions {
