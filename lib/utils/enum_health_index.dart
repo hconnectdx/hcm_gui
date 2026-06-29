@@ -1,5 +1,3 @@
-import 'package:get/get.dart';
-
 enum HealthIndex {
   HeartRate,
   OxygenSaturation,
@@ -12,28 +10,36 @@ enum HealthIndex {
 }
 
 extension HealthIndexExtension on HealthIndex {
-  String get title {
+  /// 현지화 키. 패키지는 번역을 수행하지 않으므로, 표시 문자열은
+  /// 소비 앱이 자신의 i18n 라이브러리로 이 키를 번역해 사용한다.
+  /// 예) `Text(index.labelKey.tr())`
+  String get labelKey {
     switch (this) {
       case HealthIndex.HeartRate:
-        return 'heart_rate'.tr;
+        return 'heart_rate';
       case HealthIndex.BloodPressure:
-        return 'blood_pressure'.tr;
+        return 'blood_pressure';
       case HealthIndex.OxygenSaturation:
-        return 'oxygen'.tr;
+        return 'oxygen';
       case HealthIndex.Temperature:
-        return 'temperature'.tr;
+        return 'temperature';
       case HealthIndex.Stress:
-        return 'stress'.tr;
+        return 'stress';
       case HealthIndex.Activity:
-        return 'activity'.tr;
+        return 'activity';
       case HealthIndex.BloodPressureRisk:
-        return 'blood_pressure_danger'.tr;
+        return 'blood_pressure_danger';
       case HealthIndex.BloodSugarRisk:
-        return 'blood_sugar_danger'.tr;
+        return 'blood_sugar_danger';
       default:
         return '';
     }
   }
+
+  /// 더 이상 패키지 내부에서 번역하지 않는다. [labelKey]를 사용하고
+  /// 앱 레이어에서 번역하라.
+  @Deprecated('Use labelKey and translate at the app layer')
+  String get title => labelKey;
 
   String get unit {
     switch (this) {

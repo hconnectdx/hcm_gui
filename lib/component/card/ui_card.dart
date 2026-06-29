@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:hcm_gui/utils/colors.dart';
 import 'package:hcm_gui/utils/enum_health_index.dart';
 
 class HCCard {
   /// 혈당 위험도
   static Widget getDottedCard(
-      BuildContext context, HealthIndex healthIndex, String value) {
+      BuildContext context, HealthIndex healthIndex, String value,
+      {String? title,
+      String lowLabel = '',
+      String averageLabel = '',
+      String highLabel = ''}) {
     return Container(
       decoration: BoxDecoration(
         color: HCColors.colorGrey0e606eaa,
@@ -29,7 +32,7 @@ class HCCard {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                buildHealthInfoRow(healthIndex),
+                buildHealthInfoRow(healthIndex, title: title),
                 const SizedBox(height: 16),
                 buildHealthImoticonRow(healthIndex, value),
                 const SizedBox(height: 13),
@@ -38,7 +41,10 @@ class HCCard {
                 const SizedBox(height: 15),
                 buildStressIndicator(value),
                 const SizedBox(height: 6),
-                buildIndicatorLabels()
+                buildIndicatorLabels(
+                    lowLabel: lowLabel,
+                    averageLabel: averageLabel,
+                    highLabel: highLabel)
               ],
             ),
           ),
@@ -65,7 +71,8 @@ class HCCard {
 
   /// 일반 PHR 카드
   static Widget getOrdinalCard(
-      BuildContext context, HealthIndex healthIndex, String value) {
+      BuildContext context, HealthIndex healthIndex, String value,
+      {String? title}) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -86,7 +93,7 @@ class HCCard {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            buildHealthInfoRow(healthIndex),
+            buildHealthInfoRow(healthIndex, title: title),
             const SizedBox(height: 16),
             buildHealthValueRow(healthIndex, value),
           ],
@@ -101,7 +108,11 @@ class HCCard {
   /// [healthIndex] - HealthIndex Enum
   /// [value] - 스트레스 % 지수 (String)
   static Widget getStressCard(
-      BuildContext context, HealthIndex healthIndex, String value) {
+      BuildContext context, HealthIndex healthIndex, String value,
+      {String? title,
+      String lowLabel = '',
+      String averageLabel = '',
+      String highLabel = ''}) {
     return Container(
       decoration: BoxDecoration(
         color: HCColors.white,
@@ -122,7 +133,7 @@ class HCCard {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            buildHealthInfoRow(healthIndex),
+            buildHealthInfoRow(healthIndex, title: title),
             const SizedBox(height: 16),
             buildHealthValueRow(healthIndex, value),
             const SizedBox(height: 13),
@@ -130,7 +141,10 @@ class HCCard {
             const SizedBox(height: 15),
             buildStressIndicator(value),
             const SizedBox(height: 6),
-            buildIndicatorLabels()
+            buildIndicatorLabels(
+                lowLabel: lowLabel,
+                averageLabel: averageLabel,
+                highLabel: highLabel)
           ],
         ),
       ),
@@ -147,23 +161,24 @@ class HCCard {
     );
   }
 
-  static Row buildIndicatorLabels() {
+  static Row buildIndicatorLabels(
+      {String lowLabel = '', String averageLabel = '', String highLabel = ''}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        buildIndicatorLabelsApplyStyle('lowness'.tr),
-        buildIndicatorLabelsApplyStyle('average'.tr),
-        buildIndicatorLabelsApplyStyle('height'.tr),
+        buildIndicatorLabelsApplyStyle(lowLabel),
+        buildIndicatorLabelsApplyStyle(averageLabel),
+        buildIndicatorLabelsApplyStyle(highLabel),
       ],
     );
   }
 
-  static Row buildHealthInfoRow(HealthIndex healthIndex) {
+  static Row buildHealthInfoRow(HealthIndex healthIndex, {String? title}) {
     return Row(
       children: <Widget>[
         buildHealthIcon(healthIndex),
         const SizedBox(width: 8.0),
-        buildHealthTitle(healthIndex),
+        buildHealthTitle(healthIndex, title),
       ],
     );
   }
@@ -180,9 +195,9 @@ class HCCard {
     );
   }
 
-  static Text buildHealthTitle(HealthIndex healthIndex) {
+  static Text buildHealthTitle(HealthIndex healthIndex, [String? title]) {
     return Text(
-      healthIndex.title,
+      title ?? healthIndex.labelKey,
       style: TextStyle(fontSize: 16.0),
     );
   }

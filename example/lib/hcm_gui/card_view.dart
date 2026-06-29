@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:hcm_gui/component/card/ui_card.dart';
 import 'package:hcm_gui/utils/enum_health_index.dart';
 
-class CardView extends GetView {
+class CardView extends StatelessWidget {
+  const CardView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

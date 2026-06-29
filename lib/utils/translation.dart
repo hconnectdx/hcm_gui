@@ -1,10 +1,11 @@
 import 'dart:ui';
 
-import 'package:get/get.dart';
-
-class AppTranslation extends Translations {
-  @override
-  Map<String, Map<String, String>> get keys => {
+/// 번들 번역 데이터(GetX 비의존, 순수 데이터).
+///
+/// 패키지는 더 이상 `Translations`(GetX)에 의존하지 않는다.
+/// 필요한 프로젝트는 [keys] 맵을 직접 읽거나 자신의 i18n 라이브러리에 주입해 쓸 수 있다.
+class AppTranslation {
+  static const Map<String, Map<String, String>> keys = {
         'en_US': {
           'msg_fail_measurement':
               'Measurement failed with motion detection or semi-accurate information\n.\nMeasure again.',
@@ -100,8 +101,19 @@ class AppTranslation extends Translations {
         }
       };
 
-  static String trWithParams(String key, Map<String, String> params) {
-    String template = key.tr;
+  /// [localeCode]('en_US'/'ko_KR')에 해당하는 번역을 [keys]에서 조회한다.
+  /// 없으면 en_US로, 그래도 없으면 key 자체를 반환한다.
+  static String tr(String key, {String localeCode = 'en_US'}) {
+    return keys[localeCode]?[key] ?? keys['en_US']?[key] ?? key;
+  }
+
+  /// [tr]로 조회한 템플릿에 `%param` 형태의 치환을 적용한다.
+  static String trWithParams(
+    String key,
+    Map<String, String> params, {
+    String localeCode = 'en_US',
+  }) {
+    String template = tr(key, localeCode: localeCode);
     for (var entry in params.entries) {
       template = template.replaceAll('%${entry.key}', entry.value);
     }

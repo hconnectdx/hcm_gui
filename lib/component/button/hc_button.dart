@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:hcm_gui/utils/colors.dart';
 
 class HCButton {
@@ -91,8 +90,6 @@ class HCButton {
           )),
     );
   }
-
-  static RxInt selectedButtonIndex = 0.obs;
 
   static OutlinedButton dateRangeOutlinedButton({
     required String title,

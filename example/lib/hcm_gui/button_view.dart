@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:hcm_gui/component/button/hc_button.dart';
 
-class ButtonView extends GetView {
+class ButtonView extends StatelessWidget {
+  const ButtonView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

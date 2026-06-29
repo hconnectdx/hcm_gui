@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:get/get.dart';
-
 enum TrailingType { text, toggle, none }
 
 class SettingsItem extends StatefulWidget {
@@ -11,26 +9,49 @@ class SettingsItem extends StatefulWidget {
   final TrailingType type;
   final String tailText;
   final bool isNew;
-  RxBool isToggle; // RxBool 타입으로 선언
+
+  /// 토글 초기값. (이전 버전의 `RxBool isToggle`를 대체)
+  final bool isToggle;
+
+  /// 토글 값이 바뀔 때 호출된다. 상태 관찰은 이 콜백으로 대체한다.
+  final ValueChanged<bool>? onToggleChanged;
+
   final Color color;
   final Function() onTapCallback;
 
-  SettingsItem({
+  const SettingsItem({
+    super.key,
     this.iconPath,
     this.tailText = "",
     this.isNew = false,
-    RxBool? isToggle, // 생성자에서 RxBool 타입을 받음
+    this.isToggle = false,
+    this.onToggleChanged,
     this.color = const Color(0xff5653ff),
     required this.title,
     required this.type,
     required this.onTapCallback,
-  }) : isToggle = isToggle ?? false.obs; // 생성자 본문에서 조건부 초기화;
+  });
 
   @override
-  _SettingsItemState createState() => _SettingsItemState();
+  State<SettingsItem> createState() => _SettingsItemState();
 }
 
 class _SettingsItemState extends State<SettingsItem> {
+  late bool _isToggle = widget.isToggle;
+
+  @override
+  void didUpdateWidget(SettingsItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isToggle != widget.isToggle) {
+      _isToggle = widget.isToggle;
+    }
+  }
+
+  void _setToggle(bool value) {
+    setState(() => _isToggle = value);
+    widget.onToggleChanged?.call(value);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -41,16 +62,16 @@ class _SettingsItemState extends State<SettingsItem> {
           Container(width: 4),
           widget.isNew
               ? SvgPicture.asset(
-            'assets/img/icon_small_new.svg',
-            package: 'hcm_gui',
-          )
+                  'assets/img/icon_small_new.svg',
+                  package: 'hcm_gui',
+                )
               : SizedBox.shrink(),
         ],
       ),
       trailing: _getTrailing(widget.type, text: widget.tailText),
       onTap: () {
         if (widget.type == TrailingType.toggle) {
-          widget.isToggle.value = !widget.isToggle.value; // RxBool 상태 업데이트
+          _setToggle(!_isToggle);
         }
         widget.onTapCallback();
       },
@@ -65,15 +86,15 @@ class _SettingsItemState extends State<SettingsItem> {
           style: const TextStyle(fontSize: 15.0),
         );
       case TrailingType.toggle:
-        return Obx(() => Switch(
-            value: widget.isToggle.value,
+        return Switch(
+            value: _isToggle,
             activeTrackColor: widget.color,
             inactiveTrackColor: Color(0xffe6e8f2),
             thumbColor: MaterialStateProperty.all(Colors.white),
             onChanged: (bool newValue) {
-              widget.isToggle.value = newValue;
+              _setToggle(newValue);
               widget.onTapCallback();
-            }));
+            });
       case TrailingType.none:
       default:
         return SizedBox.shrink();

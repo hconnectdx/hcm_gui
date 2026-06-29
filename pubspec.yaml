@@ -1,6 +1,6 @@
 name: hcm_gui
 description: A new Flutter project.
-version: 0.1.9
+version: 0.2.0
 homepage:
 
 environment:
@@ -14,9 +14,6 @@ dependencies:
     sdk: flutter
   plugin_platform_interface: ^2.0.2
   intl: ^0.20.2
-
-  # state manager
-  get: ^4.6.5
 
   # img
   flutter_svg: ^2.0.9

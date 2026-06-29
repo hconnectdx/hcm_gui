@@ -1,21 +1,22 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:hcm_gui/component/button/hc_button.dart';
 import 'package:hcm_gui/component/dialog/dialog.dart';
-import 'package:hcm_gui/utils/translation.dart';
+import 'package:hcm_gui/hc_gui.dart';
 import 'package:hcm_gui_example/hcm_gui/button_view.dart';
 import 'package:hcm_gui_example/hcm_gui/card_view.dart';
 import 'package:hcm_gui_example/hcm_gui/dialog_view.dart';
 import 'package:hcm_gui_example/hcm_gui/setting_view.dart';
 
-void main() {
-  Locale deviceLocale = ui.window.locale;
+/// 다이얼로그 호스트가 사용할 navigatorKey.
+/// MaterialApp.navigatorKey 와 HCGui 양쪽에 동일하게 연결한다.
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  runApp(GetMaterialApp(
-    translations: AppTranslation(),
-    locale: deviceLocale,
+void main() {
+  // hcm_gui 다이얼로그를 바닐라(showDialog) 방식으로 동작시키기 위한 설정.
+  HCGui.initWithNavigatorKey(navigatorKey);
+
+  runApp(MaterialApp(
+    navigatorKey: navigatorKey,
     theme: ThemeData(
       fontFamily: 'SpoqaHanSans',
     ),
@@ -24,6 +25,12 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  void _push(BuildContext context, Widget page) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,24 +39,16 @@ class MyApp extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             OutlinedButton(
-                onPressed: () {
-                  Get.to(CardView());
-                },
+                onPressed: () => _push(context, CardView()),
                 child: Text('카드위젯 테스트')),
             OutlinedButton(
-                onPressed: () {
-                  Get.to(ButtonView());
-                },
+                onPressed: () => _push(context, ButtonView()),
                 child: Text('버튼 테스트')),
             OutlinedButton(
-                onPressed: () {
-                  Get.to(DialogView());
-                },
+                onPressed: () => _push(context, DialogView()),
                 child: Text('다이어로그 테스트')),
             OutlinedButton(
-                onPressed: () {
-                  Get.to(SettingView());
-                },
+                onPressed: () => _push(context, SettingView()),
                 child: Text('setting 테스트')),
             HCButton.outlineButton(
                 "로딩 다이얼로그", () => HCDialog.showLoading(isBarrier: false)),
@@ -71,8 +70,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
-// HcmCoreUI.getBloodSugarRiskCard(context, "45"),
-// HcmCoreUI.getBloodPressureRiskCard(context, "34"),
-// HcmCoreUI.getStressCard(context, "50"),
-// HcmCoreUI.getOrdinalCard(context, HealthIndex.BloodPressure, "50"),
